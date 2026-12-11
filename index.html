@@ -1,25 +1,94 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sankar &amp; Srilakshmi | Wedding Invitation</title>
-<meta name="description" content="Together with their families, Sankar and Srilakshmi invite you to celebrate their wedding.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<title>Sankar &amp; Sri Lakshmi | Wedding Celebration</title>
+<meta name="description" content="Join Sankar and Sri Lakshmi as they begin their forever. Wedding celebration, invitation and venue details.">
 <style>
-:root{color-scheme:light;--wine:#792832;--gold:#b58a35;--cream:#f7f2e8}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#332c27;font-family:Georgia,'Times New Roman',serif}
-main{min-height:100svh;display:grid;place-items:center;padding:28px 16px}
-.invite{width:min(100%,560px);text-align:center}
-h1{font-weight:400;color:var(--wine);font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 8px}
-p{line-height:1.6;margin:0 0 18px}
-img{display:block;width:100%;height:auto;border:1px solid var(--gold);box-shadow:0 12px 40px #4b35151a}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-a{color:white;background:var(--wine);padding:12px 18px;text-decoration:none;border-radius:3px;font:600 14px Arial,sans-serif}
-a.secondary{background:transparent;color:var(--wine);border:1px solid var(--gold)}
-footer{margin-top:18px;color:#806d50;font:13px Arial,sans-serif}
-</style></head>
-<body><main><section class="invite" aria-label="Wedding invitation">
-<h1>Sankar &amp; Srilakshmi</h1><p>With love, we invite you to celebrate our wedding.</p>
-<img src="assets/wedding-invitation.webp" alt="Wedding invitation for Sankar and Srilakshmi. Wedding on Wednesday, 24 February 2027. Reception on Saturday, 27 February 2027 at MSR Function Hall, Canal Road, Balabhadrapuram, Bikkavolu, Andhra Pradesh 533342.">
-<div class="actions"><a href="assets/wedding-invitation.webp" download="Sankar-Srilakshmi-Wedding-Invitation.webp">Download invitation</a><a class="secondary" href="https://www.google.com/maps/search/?api=1&amp;query=MSR+Function+Hall%2C+Canal+Road%2C+Balabhadrapuram%2C+Bikkavolu%2C+Andhra+Pradesh+533342" target="_blank" rel="noopener">Reception location</a></div>
-<footer>Wednesday, 24 February 2027 · Saturday, 27 February 2027</footer>
-</section></main></body></html>
+:root{--green:#102b25;--green2:#1c4035;--gold:#d5b36a;--cream:#fff9ed;--ink:#28342e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:var(--green)}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:48px 18px;background:radial-gradient(ellipse at 50% 38%,#31594a 0%,#183b31 44%,#0b211d 100%)}
+.temple-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28}
+.temple-art svg{width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071b18a8,#071b1840 50%,#071b18a8)}
+.frame{width:min(100%,760px);padding:clamp(26px,6vw,58px) clamp(18px,6vw,58px);text-align:center;border:1px solid #d5b36a99;outline:1px solid #d5b36a55;outline-offset:8px;background:#0d2924b8;backdrop-filter:blur(3px);box-shadow:0 24px 90px #0005}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(2.7rem,9vw,5.6rem);line-height:1.02;font-weight:400;margin:22px 0 16px;color:#fff5df}
+.amp{color:var(--gold);font-style:italic}
+.subtitle{font-size:clamp(1rem,2.6vw,1.25rem);line-height:1.7;color:#f2e6cc;margin:0 auto;max-width:530px}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:28px auto;color:var(--gold)}
+.rule:before,.rule:after{content:"";width:62px;height:1px;background:var(--gold)}
+.date{font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.08em;color:var(--gold)}
+.place{margin-top:12px;color:#f3e9d5;line-height:1.7;font-size:15px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:13px 20px;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#172b23;font:600 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.button:hover{transform:translateY(-2px);background:#ead49d}
+.button.outline{background:transparent;color:var(--cream)}
+.scroll{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#e6d6b4;font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.details{background:var(--cream);color:var(--ink);padding:70px 18px 76px;text-align:center}
+.details h2{font-size:clamp(2rem,5vw,3rem);font-weight:400;color:#17392f;margin:0 0 12px}
+.details .intro{max-width:560px;margin:0 auto 34px;line-height:1.7;color:#66736b}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:0 auto}
+.event{padding:26px 18px;border:1px solid #d8c69e;background:#fffdf8}
+.event small{display:block;color:#96743b;font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.event h3{font-size:1.55rem;font-weight:400;color:#17392f;margin:12px 0 6px}
+.event p{margin:0;color:#68736b;line-height:1.6;font-size:14px}
+.invitation{max-width:520px;margin:38px auto 0}
+.invitation img{display:block;width:100%;height:auto;border:1px solid #c5a65f;box-shadow:0 12px 35px #1d34221a}
+footer{padding:25px 18px;text-align:center;background:#0b211d;color:#d9c69c;font-size:13px;line-height:1.7}
+@media(max-width:560px){.events{grid-template-columns:1fr}.frame{outline-offset:5px}.scroll{bottom:12px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Sankar and Sri Lakshmi wedding invitation">
+<div class="temple-art" aria-hidden="true">
+<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#d5b36a" stroke-width="2">
+<path d="M0 760H1200M0 790H1200M100 760V480H1100V760M145 480L600 100 1055 480M205 480L600 160 995 480"/>
+<path d="M390 480V300H810V480M430 300L600 205 770 300M470 300V240H730V300M500 240L600 185 700 240"/>
+<path d="M520 185V135H680V185M550 135L600 95 650 135M580 95V55H620V95"/>
+<path d="M100 760V560H250V760M950 760V560H1100V760M250 760V620H390V760M810 760V620H950V760"/>
+<path d="M535 760V575Q600 500 665 575V760M560 760V600Q600 550 640 600V760"/>
+<path d="M135 520H1065M175 550H1025M280 610H920M330 640H870"/>
+<path d="M80 760V700M1120 760V700M60 700H140M1060 700H1140"/>
+<path d="M600 55V20M585 35H615"/>
+</g>
+<g fill="#d5b36a" opacity=".9"><circle cx="600" cy="18" r="7"/><circle cx="600" cy="95" r="5"/><circle cx="390" cy="480" r="5"/><circle cx="810" cy="480" r="5"/></g>
+</svg>
+</div>
+<div class="frame">
+<div class="eyebrow">Together with our families</div>
+<h1>Sankar <span class="amp">&amp;</span><br>Sri Lakshmi</h1>
+<p class="subtitle">Two hearts, one beautiful journey. We joyfully invite you to be part of our wedding celebrations and bless our new beginning.</p>
+<div class="rule">✦</div>
+<div class="date">24 February 2027</div>
+<div class="place">Wedding Celebration<br>MSR Function Hall · Balabhadrapuram, Andhra Pradesh</div>
+<div class="actions">
+<a class="button" href="#celebrations">View celebrations</a>
+<a class="button outline" href="assets/wedding-invitation.webp" download="Sankar-Sri-Lakshmi-Wedding-Invitation.webp">Download invitation</a>
+<a class="button outline" href="https://wa.me/?text=You%20are%20invited%20to%20celebrate%20the%20wedding%20of%20Sankar%20%26%20Sri%20Lakshmi%3A%20https%3A%2F%2Fsankarsrilakshmi.com" target="_blank" rel="noopener">Share on WhatsApp</a>
+</div>
+</div>
+<div class="scroll">Scroll to explore · ✦</div>
+</section>
+<section class="details" id="celebrations">
+<h2>Our Wedding Celebrations</h2>
+<p class="intro">Your presence and blessings will make these special moments even more memorable. We look forward to celebrating with you.</p>
+<div class="events">
+<article class="event"><small>Wednesday</small><h3>The Wedding</h3><p>24 February 2027</p></article>
+<article class="event"><small>Saturday</small><h3>The Reception</h3><p>27 February 2027<br>MSR Function Hall, Balabhadrapuram</p></article>
+</div>
+<div class="invitation">
+<img src="assets/wedding-invitation.webp" alt="Sankar and Sri Lakshmi wedding invitation" loading="lazy">
+</div>
+<div class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=MSR+Function+Hall%2C+Canal+Road%2C+Balabhadrapuram%2C+Bikkavolu%2C+Andhra+Pradesh+533342" target="_blank" rel="noopener">Get venue directions</a></div>
+</section>
+</main>
+<footer>With love, Sankar &amp; Sri Lakshmi<br>We can't wait to celebrate with you. ✦</footer>
+</body>
+</html>
