@@ -145,6 +145,20 @@
   .bg-fixed img{max-height:calc(100vh - 340px); object-fit:contain; object-position:center bottom; height:auto}
   .hero-text{padding-top:64px}
   .names{text-shadow:0 1px 0 #fff}
+
+  /* ---------- Dec 2026 updates ---------- */
+  .hero-date{margin-top:26px; font-size:clamp(28px,8vw,36px); letter-spacing:6px; font-weight:700}
+  .hero-place{font-size:21px; margin-top:6px; opacity:.9}
+  .hero-date,.hero-place,.names{text-shadow:0 0 8px #feeedd,0 0 14px #feeedd,0 0 22px #feeedd}
+  .bg-fixed img{max-height:max(52vh,calc(100vh - 250px))}
+
+  .video{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+    border:1px solid rgba(192,138,62,.6); background:#2b160b}
+  .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .btn-yt{background:#c4302b; color:#fff}
+  .photos{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .photos img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; border:1px solid rgba(192,138,62,.6); display:block}
+  [hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -164,7 +178,6 @@
       <div class="hero-date">24 · 02 · 2027</div>
       <div class="hero-place">A celebration of love</div>
     </div>
-    <a href="#invite" class="scroll-hint">Open Invitation ↓</a>
   </div>
 
   <!-- ========== INVITATION ========== -->
@@ -204,16 +217,6 @@
       <div class="orn">✦</div>
 
       <div class="event">
-        <h3>Engagement</h3>
-        <div class="when">Thursday, 3 December 2026</div>
-        <div class="where">Celebrated with our families 💍</div>
-      </div>
-      <div class="event">
-        <h3>Haldi</h3>
-        <div class="when">Sunday, 21 February 2027</div>
-        <div class="where">Groom &amp; Bride Haldi</div>
-      </div>
-      <div class="event">
         <h3>Wedding Ceremony</h3>
         <div class="when">Wednesday, 24 February 2027</div>
         <div class="where">Venue &amp; muhurtham time to be announced</div>
@@ -223,12 +226,28 @@
         <div class="when">Saturday, 27 February 2027</div>
         <div class="where">MSR Function Hall, Bikkavolu<br>Time to be announced</div>
       </div>
+    </div>
+  </section>
 
-      <img src="assets/wedding-invitation.webp" alt="Sankar and Sri Lakshmi wedding invitation" loading="lazy" style="width:100%;border:1px solid var(--gold);border-radius:10px;margin-top:6px">
-      <div class="btns">
-        <a class="btn btn-line" id="calBtn" href="#" target="_blank" rel="noopener">📅 Save the Wedding Date</a>
-        <a class="btn btn-wood" href="assets/wedding-invitation.webp" download="Sankar-Sri-Lakshmi-Wedding-Invitation.webp">📜 Download Invitation</a>
-      </div>
+  <!-- ========== SAVE THE DATE VIDEO (shows once a link is added below) ========== -->
+  <section id="std-video" hidden>
+    <div class="reveal">
+      <div class="title">Save the Date Video</div>
+      <div class="orn">✦</div>
+      <div class="video" id="stdVideo"></div>
+      <div class="btns"><a class="btn btn-yt" id="stdBtn" href="#" target="_blank" rel="noopener">▶ Save the Date Video</a></div>
+    </div>
+  </section>
+
+  <!-- ========== ENGAGEMENT HIGHLIGHTS (shows once a link is added below) ========== -->
+  <section id="engagement" hidden>
+    <div class="reveal">
+      <div class="title">Engagement Highlights</div>
+      <div class="orn">✦</div>
+      <p class="muted" style="font-size:16px;margin-bottom:16px"><i>Thursday, 3 December 2026 · Celebrated with our families 💍</i></p>
+      <div class="video" id="engVideo"></div>
+      <div class="photos" id="engPhotos" hidden></div>
+      <div class="btns"><a class="btn btn-yt" id="engBtn" href="#" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
     </div>
   </section>
 
@@ -304,14 +323,25 @@ function tick(){
 const d_=document.getElementById('d'),h_=document.getElementById('h'),m_=document.getElementById('m'),s_=document.getElementById('s');
 tick(); setInterval(tick,1000);
 
-/* Google Calendar link */
-(function(){
-  const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  const end=new Date(WEDDING.getTime()+90*60000);
-  document.getElementById('calBtn').href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="
-    +encodeURIComponent("Wedding of Sankar & Sri Lakshmi")+"&dates=20270224/20270225"
-    +"&details="+encodeURIComponent("https://sankarsrilakshmi.com");
-})();
+/* ===== YOUTUBE VIDEOS & ENGAGEMENT PHOTOS: add them here ===== */
+const SAVE_THE_DATE_VIDEO = "";   // paste YouTube link between the quotes
+const ENGAGEMENT_VIDEO    = "";   // paste YouTube link between the quotes
+const ENGAGEMENT_PHOTOS   = [];   // e.g. ["assets/engagement-1.jpg","assets/engagement-2.jpg"]
+
+function showVideo(link, sectionId, boxId, btnId){
+  const m=link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  if(!m) return;
+  document.getElementById(boxId).innerHTML='<iframe src="https://www.youtube.com/embed/'+m[1]+'" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  document.getElementById(btnId).href=link;
+  document.getElementById(sectionId).hidden=false;
+}
+showVideo(SAVE_THE_DATE_VIDEO,'std-video','stdVideo','stdBtn');
+showVideo(ENGAGEMENT_VIDEO,'engagement','engVideo','engBtn');
+if(ENGAGEMENT_PHOTOS.length){
+  const g=document.getElementById('engPhotos');
+  g.innerHTML=ENGAGEMENT_PHOTOS.map(p=>'<img src="'+p+'" alt="Engagement photo" loading="lazy">').join('');
+  g.hidden=false; document.getElementById('engagement').hidden=false;
+}
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.15});
