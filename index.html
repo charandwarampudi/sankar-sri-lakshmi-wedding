@@ -159,6 +159,14 @@
   .photos{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
   .photos img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; border:1px solid rgba(192,138,62,.6); display:block}
   [hidden]{display:none !important}
+  .vph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:#fbe3cc; font-size:17px; line-height:1.4; padding:16px}
+  .vph small{font-size:15px; opacity:.75}
+  .play{width:58px; height:40px; border-radius:12px; background:#c4302b; display:flex; align-items:center; justify-content:center}
+  .play::after{content:""; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px}
+  .pph{aspect-ratio:3/4; border-radius:12px; border:1px solid rgba(192,138,62,.6); background:#fff8ef; color:var(--wood);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:16px}
+  .pph span{font-size:30px}
 </style>
 </head>
 <body>
@@ -230,24 +238,24 @@
   </section>
 
   <!-- ========== SAVE THE DATE VIDEO (shows once a link is added below) ========== -->
-  <section id="std-video" hidden>
+  <section id="std-video">
     <div class="reveal">
       <div class="title">Save the Date Video</div>
       <div class="orn">✦</div>
-      <div class="video" id="stdVideo"></div>
-      <div class="btns"><a class="btn btn-yt" id="stdBtn" href="#" target="_blank" rel="noopener">▶ Save the Date Video</a></div>
+      <div class="video" id="stdVideo"><div class="vph"><div class="play"></div>Save the date video<br><small>(your YouTube video goes here)</small></div></div>
+      <div class="btns"><a class="btn btn-yt" id="stdBtn" hidden href="#" target="_blank" rel="noopener">▶ Save the Date Video</a></div>
     </div>
   </section>
 
   <!-- ========== ENGAGEMENT HIGHLIGHTS (shows once a link is added below) ========== -->
-  <section id="engagement" hidden>
+  <section id="engagement">
     <div class="reveal">
       <div class="title">Engagement Highlights</div>
       <div class="orn">✦</div>
       <p class="muted" style="font-size:16px;margin-bottom:16px"><i>Thursday, 3 December 2026 · Celebrated with our families 💍</i></p>
-      <div class="video" id="engVideo"></div>
-      <div class="photos" id="engPhotos" hidden></div>
-      <div class="btns"><a class="btn btn-yt" id="engBtn" href="#" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
+      <div class="video" id="engVideo"><div class="vph"><div class="play"></div>Engagement highlight video<br><small>(your YouTube video goes here)</small></div></div>
+      <div class="photos" id="engPhotos"><div class="pph"><span>💍</span>Photo 1</div><div class="pph"><span>🌸</span>Photo 2</div></div>
+      <div class="btns"><a class="btn btn-yt" id="engBtn" hidden href="#" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
     </div>
   </section>
 
@@ -332,15 +340,14 @@ function showVideo(link, sectionId, boxId, btnId){
   const m=link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
   if(!m) return;
   document.getElementById(boxId).innerHTML='<iframe src="https://www.youtube.com/embed/'+m[1]+'" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-  document.getElementById(btnId).href=link;
-  document.getElementById(sectionId).hidden=false;
+  const b=document.getElementById(btnId); b.href=link; b.hidden=false;
 }
 showVideo(SAVE_THE_DATE_VIDEO,'std-video','stdVideo','stdBtn');
 showVideo(ENGAGEMENT_VIDEO,'engagement','engVideo','engBtn');
 if(ENGAGEMENT_PHOTOS.length){
   const g=document.getElementById('engPhotos');
   g.innerHTML=ENGAGEMENT_PHOTOS.map(p=>'<img src="'+p+'" alt="Engagement photo" loading="lazy">').join('');
-  g.hidden=false; document.getElementById('engagement').hidden=false;
+
 }
 
 /* reveal on scroll */
