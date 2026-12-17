@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -159,6 +159,17 @@
   .photos{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
   .photos img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; border:1px solid rgba(192,138,62,.6); display:block}
   [hidden]{display:none !important}
+
+  /* ---------- thank you ---------- */
+  .thanks{position:relative; text-align:center; color:#fff; padding:70px 24px 64px;
+    background:linear-gradient(180deg,rgba(28,16,10,.55) 0%,rgba(28,16,10,.82) 30%,rgba(28,16,10,.88) 100%)}
+  .thanks h2{font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:700; font-size:clamp(42px,12vw,56px); line-height:1.1; letter-spacing:0}
+  .thanks p{font-family:'Montserrat',Arial,sans-serif; font-weight:500; font-size:16px; line-height:1.75; margin:22px auto 0; max-width:420px}
+  .thanks .couple{font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(28px,8vw,36px); margin-top:26px; letter-spacing:.5px}
+  .social{display:flex; gap:26px; justify-content:center; margin-top:30px}
+  .social a{width:62px; height:62px; border-radius:50%; border:1px solid rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; color:#fff; transition:background .2s}
+  .social a:hover{background:rgba(255,255,255,.12)}
+  .social svg{width:28px; height:28px; fill:currentColor}
   .vph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
     color:#fbe3cc; font-size:17px; line-height:1.4; padding:16px}
   .vph small{font-size:15px; opacity:.75}
@@ -286,6 +297,17 @@
     </div>
   </section>
 
+  <!-- ========== THANK YOU ========== -->
+  <div class="thanks" id="thanks">
+    <h2>Thank You</h2>
+    <p>We would be truly honored by your presence as we celebrate our wedding and seek your blessings for our new beginning.</p>
+    <div class="couple">Sankar &amp; Sri Lakshmi</div>
+    <div class="social" id="social">
+      <a id="igLink" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.7 8.5 2.7 8.9 2.7 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8.1a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zm5.1-8.3a1.15 1.15 0 11-2.3 0 1.15 1.15 0 012.3 0z"/></svg></a>
+      <a id="ytLink" href="#" target="_blank" rel="noopener" aria-label="YouTube" hidden><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+    </div>
+  </div>
+
   <footer>
     <div class="script">Sankar &amp; Sri Lakshmi</div>
     <p>24 February 2027 · Made with love for our family and friends</p>
@@ -349,6 +371,13 @@ if(ENGAGEMENT_PHOTOS.length){
   g.innerHTML=ENGAGEMENT_PHOTOS.map(p=>'<img src="'+p+'" alt="Engagement photo" loading="lazy">').join('');
 
 }
+
+/* ===== THANK YOU: Instagram & YouTube page links (paste between the quotes) ===== */
+const INSTAGRAM_LINK = "";
+const YOUTUBE_CHANNEL_LINK = "";
+[[INSTAGRAM_LINK,'igLink'],[YOUTUBE_CHANNEL_LINK,'ytLink']].forEach(([u,id])=>{
+  if(/^https?:\/\//.test(u)){ const a=document.getElementById(id); a.href=u; a.hidden=false; }
+});
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.15});
